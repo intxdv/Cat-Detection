@@ -1,0 +1,6 @@
+names:
+- cat_head
+nc: 1
+path: d:\Road to AI\DL\Cat Detection\yolo_dataset
+train: images/train
+val: images/val
