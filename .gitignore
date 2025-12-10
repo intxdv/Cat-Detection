@@ -1,1 +1,19 @@
-/dari_kaggle
+# Datasets (Large files)
+dari_kaggle/
+yolo_dataset/
+
+# Videos
+*.mp4
+*.avi
+*.mov
+
+# Training artifacts & Models
+*.onnx
+# Note: .pt files (models) and cat_detection_runs/ are allowed 
+# because they are small (~6MB) and useful for others.
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/*.part

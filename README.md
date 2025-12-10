@@ -1,22 +1,24 @@
-# Cat Head Detection using YOLOv8
+# 🐱 Cat Head Detection using YOLOv8
 
 Project ini adalah implementasi Object Detection untuk mendeteksi kepala kucing menggunakan algoritma YOLOv8. Model dilatih menggunakan dataset kucing yang memiliki anotasi keypoints (mata, mulut, telinga) yang kemudian dikonversi menjadi bounding box.
 
 ## 📋 Deskripsi Project
 
-Tujuan dari project ini adalah mendeteksi lokasi kepala kucing dalam gambar.
-- **Model**: YOLOv8 Nano (Ultralytics)
-- **Input**: Gambar kucing
-- **Output**: Bounding box di sekitar kepala kucing
+Tujuan dari project ini adalah mendeteksi lokasi kepala kucing dalam gambar dan video.
+- **Model**: YOLOv8 Nano (Ultralytics) - Optimized for Edge Devices
+- **Input**: Gambar atau Video stream
+- **Output**: Bounding box di sekitar kepala kucing dengan confidence score
 
 ## 📂 Struktur Project
 
 ```
-├── cat_detection.ipynb    # Notebook utama (Data Prep, Training, Eval)
+├── cat_detection.ipynb    # Notebook utama (Data Prep, Training, Eval, Video Test)
 ├── yolo_dataset/          # Dataset hasil konversi (Generated)
 │   ├── images/
 │   └── labels/
 ├── cat_detection_runs/    # Hasil training (Model weights, logs)
+├── cat_video.mp4          # Video input untuk testing
+├── cat_video_output.mp4   # Video hasil deteksi
 └── README.md              # Dokumentasi ini
 ```
 
@@ -47,7 +49,7 @@ Karena ukuran dataset cukup besar (>9,000 gambar), dataset **TIDAK** disertakan 
 1. **Install Dependencies**
    Pastikan Python sudah terinstall, lalu install library yang dibutuhkan:
    ```bash
-   pip install opencv-python ultralytics pyyaml scikit-learn matplotlib
+   pip install opencv-python ultralytics pyyaml scikit-learn matplotlib gdown
    ```
 
 2. **Buka Notebook**
@@ -55,11 +57,11 @@ Karena ukuran dataset cukup besar (>9,000 gambar), dataset **TIDAK** disertakan 
 
 3. **Jalankan Notebook**
    Jalankan cell secara berurutan. Notebook ini akan melakukan langkah-langkah berikut secara otomatis:
-   - **Data Preparation**: Membaca file `.cat`, mengonversi keypoints menjadi bounding box YOLO format.
-   - **Dataset Splitting**: Membagi dataset menjadi Training dan Validation set.
-   - **Training**: Melatih model YOLOv8n selama 50 epochs.
-   - **Evaluation**: Mengevaluasi performa model (mAP, Precision, Recall).
-   - **Inference**: Melakukan tes prediksi pada gambar.
+   - **Step 1-4**: Data Preparation (Convert Keypoints to YOLO BBox).
+   - **Step 5**: Training Model YOLOv8n (50 epochs).
+   - **Step 6-7**: Evaluasi & Visualisasi performa model.
+   - **Step 8**: Testing pada gambar baru (Unseen Data).
+   - **Step 10**: Testing pada Video (Download & Process).
 
 ## 📊 Hasil Training
 
@@ -69,6 +71,12 @@ Model dilatih menggunakan subset dataset (300 sampel) untuk demonstrasi, namun s
 - **Recall**: ~0.98
 
 Hasil training lengkap (weights, confusion matrix, kurva loss) akan tersimpan di folder `cat_detection_runs/`.
+
+## 🎥 Video Inference
+
+Notebook ini juga mencakup modul untuk mendeteksi kepala kucing dalam video.
+- **Input**: Video didownload otomatis dari Google Drive (atau gunakan video Anda sendiri).
+- **Output**: Video baru dengan bounding box dan label confidence.
 
 ## 🤖 Menggunakan Model Terlatih
 
@@ -80,9 +88,12 @@ from ultralytics import YOLO
 # Load model
 model = YOLO('cat_detection_runs/yolov8n_cat_head/weights/best.pt')
 
-# Prediksi
+# Prediksi Gambar
 results = model.predict('path/to/your/cat.jpg')
 results[0].show()
+
+# Prediksi Video
+# Lihat implementasi lengkap di Step 10 pada notebook
 ```
 
 ## 📝 Credits
